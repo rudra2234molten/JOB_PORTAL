@@ -1,14 +1,20 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import reportWebVitals from "./reportWebVitals";
+import { RouterProvider } from "react-router-dom";
+import { routes } from "./Components/Routes/Routes";
+import { ToastContainer } from "react-toastify";
+import { Provider } from "react-redux";
+import store from "./Components/Redux/Store";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  <>
+    <ToastContainer position="top-center" autoClose={1000} />
+    <Provider store={store}>
+      <RouterProvider router={routes}></RouterProvider>
+    </Provider>
+  </>
 );
 
 // If you want to start measuring performance in your app, pass a function

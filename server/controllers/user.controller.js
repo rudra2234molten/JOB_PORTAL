@@ -8,7 +8,9 @@ import Job from "./../models/job.model.js";
 //? SIGNUP
 export const signUp = async (req, res, next) => {
   try {
-    const { fullname, username, email, phonenumber, password, role } = req.body;
+    const { fullname, username, email, phonenumber, password, role, avatar } =
+      req.body;
+
     if (
       !fullname ||
       !username ||
@@ -38,6 +40,10 @@ export const signUp = async (req, res, next) => {
       password,
       role,
     });
+    if (avatar === "") {
+      user.profile.profilephoto = avatar;
+      await user.save();
+    }
 
     apiResponse(res, 200, { user: user }, "SignUp Successfull.", true);
   } catch (error) {
@@ -48,17 +54,10 @@ export const signUp = async (req, res, next) => {
 //? SIGNiN
 export const signIn = async (req, res, next) => {
   try {
-    const { username, email, password, role } = req.body;
-    if (!(username || email))
-      return apiResponse(
-        res,
-        401,
-        null,
-        "Username or Email is Required.",
-        false
-      );
-
-    let user = await User.findOne({ $or: [{ username }, { email }] });
+    const { usernameOrEmail, password, role } = req.body;
+    let user = await User.findOne({
+      $or: [{ username: usernameOrEmail }, { email: usernameOrEmail }],
+    });
     if (!user)
       return apiResponse(
         res,
